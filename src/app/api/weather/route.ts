@@ -32,8 +32,18 @@ export async function GET(request: NextRequest) {
       ),
     ]);
 
+    if (currentRes.status === 401 || forecastRes.status === 401) {
+      return NextResponse.json(
+        { error: "APIキーが無効です。OpenWeatherMapのAPIキーを確認してください。（新規キーは有効化に最大10分かかります）" },
+        { status: 401 }
+      );
+    }
+
     if (!currentRes.ok || !forecastRes.ok) {
-      throw new Error("OpenWeatherMap APIエラー");
+      return NextResponse.json(
+        { error: `OpenWeatherMap APIエラー (${currentRes.status})` },
+        { status: 500 }
+      );
     }
 
     const [current, forecast] = await Promise.all([

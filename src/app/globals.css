@@ -24,3 +24,78 @@ body {
   background: var(--background);
   color: var(--foreground);
 }
+
+/* ── 雨 ── */
+@keyframes rain-fall {
+  0% {
+    transform: translateY(-30px) rotate(15deg);
+    opacity: 0;
+  }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% {
+    transform: translateY(105vh) rotate(15deg);
+    opacity: 0;
+  }
+}
+.weather-rain {
+  animation: rain-fall linear infinite;
+  top: -30px;
+}
+
+/* ── 雲 ── */
+@keyframes cloud-drift {
+  from { transform: translateX(-350px); }
+  to   { transform: translateX(calc(100vw + 350px)); }
+}
+.weather-cloud {
+  animation: cloud-drift linear infinite;
+}
+
+/* ── 太陽コア ── */
+@keyframes sun-pulse {
+  0%, 100% { box-shadow: 0 0 50px 18px rgba(252, 211, 77, 0.55); }
+  50%       { box-shadow: 0 0 85px 32px rgba(252, 211, 77, 0.80); }
+}
+.weather-sun-core {
+  animation: sun-pulse 3s ease-in-out infinite;
+}
+
+/* ── 太陽の光線 ── */
+@keyframes sun-rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.weather-sun-rays {
+  animation: sun-rotate 18s linear infinite;
+}
+
+/* ── 雪 ── */
+@keyframes snow-fall {
+  0% {
+    transform: translateY(-15px) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 0.85; }
+  90% { opacity: 0.85; }
+  100% {
+    transform: translateY(105vh) translateX(40px) rotate(300deg);
+    opacity: 0;
+  }
+}
+.weather-snow {
+  animation: snow-fall ease-in-out infinite;
+  top: -15px;
+  opacity: 0;
+}
+
+/* ── 雷 ── */
+@keyframes lightning {
+  0%, 88%, 100% { opacity: 0; }
+  90%, 94%      { opacity: 0.18; }
+  92%, 96%      { opacity: 0; }
+}
+.weather-lightning {
+  background: white;
+  animation: lightning 4.5s ease-in-out infinite;
+}

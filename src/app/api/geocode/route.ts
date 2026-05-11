@@ -22,15 +22,25 @@ export async function GET(request: NextRequest) {
       `https://api.openweathermap.org/geo/1.0/direct?q=${encodeURIComponent(q)}&limit=5&appid=${API_KEY}`
     );
 
+    if (res.status === 401) {
+      return NextResponse.json(
+        { error: "APIキーが無効です。OpenWeatherMapのAPIキーを確認してください。（新規キーは有効化に最大10分かかります）" },
+        { status: 401 }
+      );
+    }
+
     if (!res.ok) {
-      throw new Error("Geocoding APIエラー");
+      return NextResponse.json(
+        { error: `OpenWeatherMap APIエラー (${res.status})` },
+        { status: res.status }
+      );
     }
 
     const data = await res.json();
     return NextResponse.json(data);
   } catch {
     return NextResponse.json(
-      { error: "場所の検索に失敗しました。" },
+      { error: "場所の検索に失敗しました。ネットワーク接続を確認してください。" },
       { status: 500 }
     );
   }

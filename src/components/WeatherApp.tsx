@@ -10,6 +10,7 @@ import type {
   WeatherApiResponse,
   DayWeatherData,
 } from "@/types/weather";
+import WeatherBackground from "@/components/WeatherBackground";
 
 function getWeatherEmoji(iconCode: string): string {
   const code = iconCode.slice(0, 2);
@@ -178,9 +179,11 @@ export default function WeatherApp() {
   };
 
   const dayData = getSelectedDayData();
+  const bgIconCode = dayData?.weather.icon ?? null;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 p-4 md:p-8">
+    <div className="min-h-screen p-4 md:p-8">
+      <WeatherBackground iconCode={bgIconCode} />
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
@@ -189,7 +192,7 @@ export default function WeatherApp() {
         </div>
 
         {/* Search Section */}
-        <div className="bg-white/20 backdrop-blur-md rounded-2xl p-6 mb-6 shadow-lg">
+        <div className="relative z-20 bg-white/20 backdrop-blur-md rounded-2xl p-6 mb-6 shadow-lg">
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
               <input
@@ -201,7 +204,7 @@ export default function WeatherApp() {
                 className="w-full px-4 py-3 rounded-xl bg-white/90 text-gray-800 placeholder-gray-400 outline-none focus:ring-2 focus:ring-blue-300 shadow-sm"
               />
               {showResults && geoResults.length > 0 && (
-                <div className="absolute top-full left-0 right-0 mt-1 bg-white rounded-xl shadow-xl z-10 overflow-hidden">
+                <div className="absolute top-full left-0 right-0 mt-1 bg-white rounded-xl shadow-xl z-50 overflow-hidden">
                   {geoResults.map((geo, i) => (
                     <button
                       key={i}
